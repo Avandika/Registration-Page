@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:registration/signin.dart';
+import 'package:registration/signup.dart';
 
 class Welcome extends StatelessWidget {
   const Welcome({super.key});
@@ -32,7 +34,12 @@ class Welcome extends StatelessWidget {
               height: 40,
               width: 250,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Signin()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.transparent,
                   foregroundColor: Colors.white,
@@ -45,7 +52,12 @@ class Welcome extends StatelessWidget {
               height: 40,
               width: 250,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => Signup()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,

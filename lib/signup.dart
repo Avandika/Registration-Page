@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:registration/firebase_services.dart';
+import 'package:registration/signin.dart';
 
-class Signup extends StatelessWidget {
+class Signup extends StatefulWidget {
   const Signup({super.key});
 
+  @override
+  State<Signup> createState() => _SignupState();
+}
+
+class _SignupState extends State<Signup> {
+  TextEditingController namecontroller = TextEditingController();
+  TextEditingController emailcontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+  TextEditingController confirmpasswordcontroller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,6 +56,7 @@ class Signup extends StatelessWidget {
                     children: [
                       const SizedBox(height: 20),
                       TextField(
+                        controller: namecontroller,
                         decoration: InputDecoration(
                           labelText: "Full Name",
                           labelStyle: const TextStyle(color: Color(0xFF8E0E00)),
@@ -59,6 +71,7 @@ class Signup extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       TextField(
+                        controller: emailcontroller,
                         decoration: InputDecoration(
                           labelText: "Gmail",
                           labelStyle: const TextStyle(color: Color(0xFF8E0E00)),
@@ -74,6 +87,7 @@ class Signup extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       TextField(
+                        controller: passwordcontroller,
                         obscureText: true,
                         decoration: InputDecoration(
                           labelText: "Password",
@@ -94,6 +108,7 @@ class Signup extends StatelessWidget {
                       const SizedBox(height: 20),
 
                       TextField(
+                        controller: confirmpasswordcontroller,
                         obscureText: true,
                         decoration: InputDecoration(
                           labelText: "Confirm Password",
@@ -116,7 +131,15 @@ class Signup extends StatelessWidget {
                         width: double.infinity,
                         height: 55,
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            register(
+                              name: namecontroller.text,
+                              email: emailcontroller.text,
+                              password: passwordcontroller.text,
+                              comfirmpassword: confirmpasswordcontroller.text,
+                              context: context,
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -153,7 +176,14 @@ class Signup extends StatelessWidget {
                             style: TextStyle(color: Colors.black54),
                           ),
                           TextButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => Signin(),
+                                ),
+                              );
+                            },
                             child: const Text(
                               "Sign in",
                               style: TextStyle(
