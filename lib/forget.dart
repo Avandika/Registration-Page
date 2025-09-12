@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:registration/firebase_services.dart';
 
-class Forget extends StatelessWidget {
+class Forget extends StatefulWidget {
   const Forget({super.key});
 
+  @override
+  State<Forget> createState() => _ForgetState();
+}
+
+class _ForgetState extends State<Forget> {
+  TextEditingController emailcontroller = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,6 +52,7 @@ class Forget extends StatelessWidget {
                     children: [
                       const SizedBox(height: 50),
                       TextField(
+                        controller: emailcontroller,
                         decoration: InputDecoration(
                           labelText: "Gmail",
                           labelStyle: const TextStyle(color: Color(0xFF8E0E00)),
@@ -63,7 +71,12 @@ class Forget extends StatelessWidget {
                         width: double.infinity,
                         height: 55,
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            reset(
+                              email: emailcontroller.text,
+                              context: context,
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
